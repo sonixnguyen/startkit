@@ -1,0 +1,28 @@
+{
+  "name": "@saas/api",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --pretty src/index.ts",
+    "dev:worker": "wrangler dev",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 execute saas-todos --local --file=./schemas/todos.sql",
+    "db:migrate:remote": "wrangler d1 execute saas-todos --remote --file=./schemas/todos.sql",
+    "cf:typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@saas/types": "workspace:*",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250319.0",
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

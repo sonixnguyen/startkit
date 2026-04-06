@@ -1,0 +1,22 @@
+{
+  "name": "saas-starter",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "pnpm": {
+    "overrides": {
+      "body-parser": "link:./apps/api/shims/body-parser-worker"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r run dev",
+    "build": "pnpm -r run build",
+    "build:web": "pnpm --filter @saas/web build",
+    "dev:web": "pnpm --filter @saas/web dev",
+    "dev:api": "pnpm --filter @saas/api dev",
+    "deploy:web": "pnpm build:web && wrangler pages deploy apps/web/dist --project-name=saas-starter-web",
+    "deploy:api": "pnpm --filter @saas/api run deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

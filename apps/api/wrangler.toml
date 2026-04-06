@@ -1,0 +1,17 @@
+name = "saas-starter-api"
+main = "src/worker.ts"
+# enable_nodejs_http_server_modules: http.createServer + app.listen (Express trên Workers)
+# https://developers.cloudflare.com/workers/runtime-apis/nodejs/http/
+compatibility_date = "2025-09-01"
+compatibility_flags = [ "nodejs_compat", "enable_nodejs_http_server_modules" ]
+
+# Pages frontend (sửa / thêm preview URL khi cần)
+[vars]
+# Thêm domain custom (nếu có), cạnh pattern *.PAGES_PROJECT.pages.dev trong app.ts
+ALLOWED_ORIGINS = ""
+PAGES_PROJECT = "saas-starter-web"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "saas-todos"
+database_id = "426f09b4-35a7-4685-9ebf-74d5f058f3c3"
