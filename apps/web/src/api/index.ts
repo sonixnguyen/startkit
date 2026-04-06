@@ -18,7 +18,7 @@ async function fetcher<T>(url: string, options?: RequestInit): Promise<T> {
     })
   } catch {
     throw new Error(
-      'Không gọi được API. Chạy `pnpm dev` (cả web + api) hoặc `pnpm dev:api`, rồi tải lại trang.'
+      'Không gọi được API (mạng hoặc sai URL). Local: `pnpm dev`. Production: build Pages phải có `VITE_API_URL` = URL Worker + `/api`.'
     )
   }
 

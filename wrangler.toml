@@ -1,22 +1,10 @@
-# ─── Cloudflare Pages (frontend @saas/web) ───────────────────────────────────
+# Cloudflare Pages (frontend) — tham chiếu khi deploy CLI
+# Git: Build command  pnpm install && pnpm build:web
+#       Output         apps/web/dist
+#       Biến build     VITE_API_URL=https://<worker>.workers.dev/api  (khớp Worker của bạn)
 #
-# Kết nối Git trong dashboard:
-#   Framework preset     None
-#   Build command        pnpm install && pnpm build:web
-#   Build output dir     apps/web/dist
-#   Root directory       /  (root repo)
-#
-# Biến môi trường (Production + Preview nếu cần), kiểu Build:
-#   VITE_API_URL         https://<API-public-cua-ban>/api
-#
-# Trên host API (Railway, Render, Fly…), set:
-#   ALLOWED_ORIGIN       https://<ten>.pages.dev   hoặc domain frontend
-#   ALLOWED_ORIGINS      nhiều URL, cách nhau dấu phẩy (preview + prod)
-#
-# CLI deploy (đã wrangler login):
-#   pnpm deploy:web
-# Đổi tên project: sửa --project-name trong package.json > scripts.deploy:web
+# Worker/API deploy riêng (apps/api/wrangler.toml), không cần trùng tên với Pages.
 
-name = "saas-starter-web"
+name = "startkit-9k2"
 compatibility_date = "2024-11-01"
 pages_build_output_dir = "apps/web/dist"
